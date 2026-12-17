@@ -1377,7 +1377,7 @@ form.contact-form { display: flex; flex-direction: column; gap: 18px; }
 .cup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .cup-grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .cup-grid-groups, .cup-grid-teams { align-items: start; }
-.cup-grid-teams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cup-grid-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .cup-match {
   background: var(--white);

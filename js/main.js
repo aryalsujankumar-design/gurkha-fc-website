@@ -49,6 +49,17 @@ document.addEventListener("DOMContentLoaded", function () {
       function show(msg) {
         if (status) { status.textContent = msg; status.style.display = "block"; }
       }
+      var ph = form.querySelector("[name=phone]");
+      if (ph) {
+        var raw = ph.value.replace(/[\s\-().]/g, "");
+        var ok = /^(\+?61|0)4\d{8}$/.test(raw) || /^(\+?61|0)[2378]\d{8}$/.test(raw);
+        if (!ok) {
+          show("Please enter a valid Australian phone number, for example 0412 345 678 or 02 1234 5678.");
+          ph.focus();
+          return;
+        }
+        ph.value = raw;
+      }
       if (btn) btn.disabled = true;
       var body = new URLSearchParams(new FormData(form)).toString();
       fetch("/", {

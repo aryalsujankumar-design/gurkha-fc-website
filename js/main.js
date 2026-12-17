@@ -45,10 +45,25 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var status = form.querySelector(".form-status");
-      if (status) {
-        status.textContent = "Thanks for reaching out — we'll be in touch soon.";
-        status.style.display = "block";
+      var btn = form.querySelector("button[type=submit]");
+      function show(msg) {
+        if (status) { status.textContent = msg; status.style.display = "block"; }
       }
+      if (btn) btn.disabled = true;
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body
+      }).then(function (r) {
+        if (!r.ok) throw new Error("bad status " + r.status);
+        form.reset();
+        show("Thanks for reaching out — we'll be in touch soon.");
+      }).catch(function () {
+        show("Sorry, something went wrong. Please email us at gurkhafc2008@yahoo.com instead.");
+      }).then(function () {
+        if (btn) btn.disabled = false;
+      });
     });
   }
 });

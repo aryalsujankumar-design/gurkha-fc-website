@@ -82,7 +82,9 @@
     <div>
       <span class="eyebrow">Send a message</span>
       <h2>Get in touch</h2>
-      <form class="contact-form">
+      <form class="contact-form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p style="display:none;"><label>Do not fill this in: <input name="bot-field"></label></p>
         <div class="field">
           <label for="name">Full name</label>
           <input type="text" id="name" name="name" required>

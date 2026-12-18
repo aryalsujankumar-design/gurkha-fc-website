@@ -93,3 +93,66 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addLegal);
   else addLegal();
 })();
+
+
+/* Home hero photo slider */
+(function () {
+  var track = document.querySelector(".hero-track");
+  if (!track) return;
+  var slides = track.querySelectorAll(".hero-slide");
+  var n = slides.length;
+  if (n < 2) return;
+  var hero = track.closest(".hero");
+  var i = 0, timer = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var dotsBox = document.createElement("div");
+  dotsBox.className = "hero-dots";
+  var dots = [];
+  for (var k = 0; k < n; k++) {
+    (function (k) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "hero-dot";
+      d.setAttribute("aria-label", "Show photo " + (k + 1));
+      d.addEventListener("click", function () { go(k); restart(); });
+      dotsBox.appendChild(d);
+      dots.push(d);
+    })(k);
+  }
+  function arrow(cls, label, txt, step) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "hero-arrow " + cls;
+    b.setAttribute("aria-label", label);
+    b.innerHTML = txt;
+    b.addEventListener("click", function () { go(i + step); restart(); });
+    hero.appendChild(b);
+  }
+  arrow("hero-prev", "Previous photo", "&#8249;", -1);
+  arrow("hero-next", "Next photo", "&#8250;", 1);
+  hero.appendChild(dotsBox);
+
+  function go(x) {
+    i = (x + n) % n;
+    track.style.transform = "translateX(" + (-100 * i) + "%)";
+    for (var k = 0; k < n; k++) dots[k].classList.toggle("is-active", k === i);
+  }
+  function start() { if (!reduce) timer = setInterval(function () { go(i + 1); }, 5500); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); start(); }
+
+  hero.addEventListener("mouseenter", stop);
+  hero.addEventListener("mouseleave", start);
+  var x0 = null;
+  hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  hero.addEventListener("touchend", function (e) {
+    if (x0 !== null) {
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    }
+    x0 = null; start();
+  });
+  go(0);
+  start();
+})();

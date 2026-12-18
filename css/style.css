@@ -1566,3 +1566,16 @@ body:has(.cup-org-bar:not([hidden])) { padding-bottom: 4.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .hero-track { transition: none; }
 }
+
+/* Lift photos so the heading does not cover faces */
+.hero-slide { overflow: visible; }
+.hero-slide img { height: 112%; position: relative; top: -12%; object-position: center 50%; }
+.hero-slide:nth-child(1) img{height:116%;top:-16%}
+.hero-slide:nth-child(2) img{height:130%;top:-30%}
+.hero-slide:nth-child(3) img{height:124%;top:-24%}
+.hero-slide:nth-child(4) img{height:124%;top:-24%}
+.hero-slide:nth-child(5) img{height:128%;top:-28%}
+.hero-slide:nth-child(6) img{height:128%;top:-28%}
+@media (max-width: 760px) {
+  .hero-slide img { object-position: center 50%; }
+}
